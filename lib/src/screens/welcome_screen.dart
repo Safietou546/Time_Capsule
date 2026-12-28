@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import '../theme/app_theme.dart';
+
+
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({
@@ -12,234 +13,109 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.creamBackground,
+      // Deep purple outer background from your Figma mockup
+      backgroundColor: const Color(0xFF4A2F8B),
       body: SafeArea(
-        child: Column(
-          children: [
-            // Obere Leiste: Logo + "Time Capsule" + X-Button
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              child: Row(
-                children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: AppColors.forestDark,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: const Icon(
-                      Icons.hourglass_empty_rounded,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    'Time Capsule',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.inkPrimary,
-                        ),
-                  ),
-                  const Spacer(),
-                  Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceWhite,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AppColors.borderSubtle),
-                    ),
-                    child: IconButton(
-                      padding: EdgeInsets.zero,
-                      icon: const Icon(
-                        Icons.close_rounded,
-                        color: AppColors.forestDark,
-                        size: 20,
-                      ),
-                      onPressed: onGetStarted,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const Divider(height: 1, color: AppColors.borderSubtle),
-
-            // Hauptkarte (Mint-Hintergrund)
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: AspectRatio(
+                aspectRatio: 9 / 16,
                 child: Container(
-                  width: double.infinity,
                   decoration: BoxDecoration(
-                    color: AppColors.mintSoft,
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Hintergrund-Illustration (Erde + Sonne)
-                       
-                       Positioned.fill(
-                         child: ClipRRect(
-                           borderRadius: BorderRadius.circular(24),
-                           child: Image.asset(
-                             'assets/images/earth.webp',
-                             fit: BoxFit.cover,
-                           ),
-                         ),
-                       ),
-
-                      // Vordergrund-Inhalt
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            // Gelbes Icon-Quadrat
-                            Container(
-                              width: 84,
-                              height: 84,
-                              decoration: BoxDecoration(
-                                color: AppColors.warmYellow,
-                                borderRadius: BorderRadius.circular(22),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.06),
-                                    blurRadius: 16,
-                                    offset: const Offset(0, 6),
-                                  ),
-                                ],
-                              ),
-                              child: const Icon(
-                                Icons.hourglass_empty_rounded,
-                                color: AppColors.forestDark,
-                                size: 42,
-                              ),
-                            ),
-                            const SizedBox(height: 28),
-                            Text(
-                              'THE HOPE ARCHIVE',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelMedium
-                                  ?.copyWith(
-                                    letterSpacing: 1.8,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.forestDark,
-                                  ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Time Capsule',
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headlineMedium
-                                  ?.copyWith(
-                                    fontSize: 38,
-                                    fontWeight: FontWeight.w800,
-                                    color: AppColors.inkPrimary,
-                                  ),
-                            ),
-                            const SizedBox(height: 18),
-                            Text(
-                              "Yesterday's mistakes.",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    fontSize: 16,
-                                    color: AppColors.inkSecondary,
-                                  ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              "Today's lessons.",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    fontSize: 16,
-                                    color: AppColors.inkSecondary,
-                                  ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              "Tomorrow's hope.",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.inkPrimary,
-                                  ),
-                            ),
-                            const SizedBox(height: 32),
-                            ElevatedButton(
-                              onPressed: onGetStarted,
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.forestDark,
-                                foregroundColor: Colors.white,
-                                elevation: 0,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 28,
-                                  vertical: 16,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                              ),
-                              child: const Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    'Get started',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  SizedBox(width: 8),
-                                  Icon(Icons.arrow_forward_rounded, size: 18),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+                    borderRadius: BorderRadius.circular(28),
+                    border: Border.all(
+                      color: const Color(0xFFFFF3DC),
+                      width: 2.5,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.25),
+                        blurRadius: 24,
+                        offset: const Offset(0, 12),
                       ),
                     ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(25.5),
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        // Artwork already contains the title, subtitle, and Timo
+                        Image.asset(
+                          'assets/images/welcome.png',
+                          fit: BoxFit.cover,
+                          alignment: Alignment.topCenter,
+                        ),
+
+                        // Bottom "Get Started ->" button aligned with the artwork
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(22, 0, 22, 24),
+                            child: SizedBox(
+                              width: double.infinity,
+                              child: GestureDetector(
+                                onTap: onGetStarted,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 15,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    gradient: const LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        Color(0xFFFFE074),
+                                        Color(0xFFFFBE3B),
+                                      ],
+                                    ),
+                                    borderRadius: BorderRadius.circular(30),
+                                    border: Border.all(
+                                      color: const Color(0xFF6B4226),
+                                      width: 2,
+                                    ),
+                                    boxShadow: const [
+                                      BoxShadow(
+                                        color: Color(0xFF8A5421),
+                                        offset: Offset(0, 4),
+                                        blurRadius: 0,
+                                      ),
+                                    ],
+                                  ),
+                                  child: const Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        'Get Started',
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w800,
+                                          color: Color(0xFF1F1638),
+                                        ),
+                                      ),
+                                      SizedBox(width: 8),
+                                      Icon(
+                                        Icons.arrow_forward_rounded,
+                                        color: Color(0xFF1F1638),
+                                        size: 22,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-
-            // Fußzeile
-            const Divider(height: 1, color: AppColors.borderSubtle),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.hourglass_empty_rounded,
-                    color: AppColors.forestDark,
-                    size: 16,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Time Capsule',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.inkPrimary,
-                        ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
